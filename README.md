@@ -1,20 +1,22 @@
-# [Project Title]
+# Countries Database Final Project
 
-A brief one- or two-sentence description of what this program does.
+A database of every country in the world, with data on population, area, region, languages, capital city, and more. Final project uses APIs, data visualization/analysis.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [REST Countries](https://https://restcountries.com/) API.
 
 ## Installation
 
 1. Clone this repository:
+
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
+   git clone https://github.com/szouga/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
 2. Create and activate a virtual environment:
+
    ```bash
    python -m venv .venv
    source .venv/bin/activate      # macOS/Linux
@@ -25,14 +27,16 @@ This project uses the [API Name](https://api-url-here.com) API.
    ```bash
    pip install -r requirements.txt
    ```
+   pip install requests
 
 ## Usage
 
 ```bash
-python main.py
+python main.py region-name
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+Describe what happens when the program runs — what prompt(s) appear and what the user can do.:
+When program runs, user can input a region like Americas, Asia .etc and data information of countries from that region will appear.
 
 ## CLI Interactions
 
