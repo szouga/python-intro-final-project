@@ -33,18 +33,18 @@ def process_data(data):
     countries_data = data.get("data", {}).get("objects", [])
     countries_list = []
     unknown = "Unknown"
-    for country in countries_data:
-        capitals = country.get('capitals')
-        languages = country.get("languages", [])
-        languages_list = [lang.get("name", "Unknown") for lang in languages]
+    # for country in countries_data:
+    #     capitals = country.get('capitals')
+    #     languages = country.get("languages", [])
+    #     languages_list = [lang.get("name", "Unknown") for lang in languages]
         
-        name = country.get("names", {}).get("common") or unknown
-        abbreviation = country.get("codes", {}).get("alpha_3") or unknown
-        flag_description = country.get("flag", {}).get("description") or unknown
-        region = country.get("region") or unknown
-        government_type = country.get("government_type") or unknown
+    #     name = country.get("names", {}).get("common") or unknown
+    #     abbreviation = country.get("codes", {}).get("alpha_3") or unknown
+    #     flag_description = country.get("flag", {}).get("description") or unknown
+    #     region = country.get("region") or unknown
+    #     government_type = country.get("government_type") or unknown
         
-        population = country.get("population") or 0
+    #     population = country.get("population") or 0
         
         
         
