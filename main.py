@@ -3,6 +3,8 @@ import requests
 from dotenv import load_dotenv
 import argparse
 import matplotlib.pyplot as plt
+from matplotlib.ticker import ScalarFormatter
+
 
 load_dotenv()
 
@@ -94,21 +96,65 @@ def display_results(results):
         print(f"  Type of government: {i["government_type"]}")
         print(f"  Language(s) spoken: {', '.join(i["language"])}")
         print("-" * 40)
-    #code below is only for creating and displaying the chart
         
-    #fake testing data
-    # labels = ["A", "B", "C", "D"]
-    # values = [42, 78, 31, 55]
+    #code below is only for creating and displaying the chart
+    
+    
+    #filter out 0-population entries (log scale cannot plot 0) and sort largest to smallest
+    def get_population(country):
+        return country["population"]
+    
+    ordered_results = []
+    for country in results:
+        if country["population"] > 0:
+            ordered_results.append(country)
+    #sort in place from 
+    ordered_results.sort(key=get_population)
+    
+    labels = [r["name"] for r in ordered_results]
+    values = [r["population"]/1000000 for r in ordered_results]
+    population_labels = [f"{r['population']:,}" for r in ordered_results]
+    
+    plt.figure(figsize=(12, 6))
+    bars = plt.bar(labels, values)
 
-    labels = [r["region"] for r in results]
-    values = [r["population"] for r in results]
-    plt.bar(labels, values)
-    plt.xlabel("Region")
-    plt.ylabel("Population")
-    plt.title("Countries' population by region")
-    plt.tight_layout()
+    #use a log scale so countries in the thousands remain clearly visible
+    plt.yscale("log")
+    ax = plt.gca() #get current axes
+    ax.yaxis.set_major_formatter(ScalarFormatter())
+    ax.ticklabel_format(style='plain', axis='y')
+    
+    #place exact formatted population numbers above each bar
+    plt.bar_label(bars, labels=population_labels, padding=5, fontsize=10)
+    
+    #rotate country names so they don't overlap
+    plt.xticks(rotation=45, ha="right")
+    plt.ylabel("Population (in millions, log scale)")
+    plt.suptitle(f"Countries' population by region", fontsize=14, fontweight='bold')
+    
+    
+    #add headroom above the tallest bar so rotated labels don't clip the top border
+    plt.ylim(top=max(values)*5)
+    
+    plt.tight_layout
+    
+    #reserve space at the bottom for figtext below the country names
+    plt.subplots_adjust(bottom=0.28, top=0.90)
+    plt.figtext(0.5, 0.02, f"Region: {ordered_results[0]['region']}", ha="center", va="bottom", fontsize=11)
+    
     plt.savefig("population_by_region.png")
     plt.show()
+    
+    # plt.bar(labels, values)
+    # plt.bar_label = [r["population"] for r in results]
+    # # plt.xlabel("Region")
+    # plt.ylabel("Population (in millions)")
+    # #plt.title("Countries' population by region")
+    # plt.figtext(0.5, 0.01, "Countries' population by region", ha="center", va="bottom")
+    # plt.suptitle(f"Region: {results[0]['region']}")
+    # plt.tight_layout()
+    # plt.savefig("population_by_region.png")
+    # plt.show()
         
     return results
 

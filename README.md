@@ -38,9 +38,16 @@ python main.py region-name
 Describe what happens when the program runs — what prompt(s) appear and what the user can do.:
 When program runs, user can input a region like Americas, Asia .etc and data information of countries from that region will appear.
 
+A bar chart with all countries' populations from the region chosen will appear to view which country has the smallest population and
+which country has the largest population depending on the region chosen by the user.
+
 ## CLI Interactions
 
 Describe each interaction your CLI supports. For example:
 
 - **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+
+## Visualization
+
+Displays a bar chart of every country from the region the user chose.
+Each country's population is shown by log scale since some countries can range from approximately 40,000 to millions
