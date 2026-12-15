@@ -51,3 +51,7 @@ Describe each interaction your CLI supports. For example:
 
 Displays a bar chart of every country's population dependent on the countries from the region the user chose.
 A bar chart is best so the user can compare which countries have a higher or lower population than others.
+
+## Video Demo Link
+
+https://youtu.be/EUFpFj1nzco
