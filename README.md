@@ -49,5 +49,5 @@ Describe each interaction your CLI supports. For example:
 
 ## Visualization
 
-Displays a bar chart of every country from the region the user chose.
-Each country's population is shown by log scale since some countries can range from approximately 40,000 to millions
+Displays a bar chart of every country's population dependent on the countries from the region the user chose.
+A bar chart is best so the user can compare which countries have a higher or lower population than others.
