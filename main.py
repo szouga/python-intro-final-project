@@ -144,17 +144,7 @@ def display_results(results):
     
     plt.savefig("population_by_region.png")
     plt.show()
-    
-    # plt.bar(labels, values)
-    # plt.bar_label = [r["population"] for r in results]
-    # # plt.xlabel("Region")
-    # plt.ylabel("Population (in millions)")
-    # #plt.title("Countries' population by region")
-    # plt.figtext(0.5, 0.01, "Countries' population by region", ha="center", va="bottom")
-    # plt.suptitle(f"Region: {results[0]['region']}")
-    # plt.tight_layout()
-    # plt.savefig("population_by_region.png")
-    # plt.show()
+
         
     return results
 

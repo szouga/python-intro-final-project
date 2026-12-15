@@ -32,7 +32,7 @@ This project uses the [REST Countries](https://https://restcountries.com/) API.
 ## Usage
 
 ```bash
-python main.py region-name
+python main.py "insert user preferred region choice"
 ```
 
 Describe what happens when the program runs — what prompt(s) appear and what the user can do.:
