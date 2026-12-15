@@ -71,11 +71,6 @@ def process_data(data):
         
         countries_list.append(clean_country_data)
     return countries_list
-    
-    
-    
-    
-
 
 def display_results(results):
     """Print results to the terminal in a readable format."""
@@ -97,9 +92,10 @@ def display_results(results):
         print(f"  Language(s) spoken: {', '.join(i["language"])}")
         print("-" * 40)
         
-    #code below is only for creating and displaying the chart
     
-    
+
+def build_population_chart(results):
+    """code below is only for creating and displaying the chart"""
     #filter out 0-population entries (log scale cannot plot 0) and sort largest to smallest
     def get_population(country):
         return country["population"]
@@ -136,7 +132,7 @@ def display_results(results):
     #add headroom above the tallest bar so rotated labels don't clip the top border
     plt.ylim(top=max(values)*5)
     
-    plt.tight_layout
+    plt.tight_layout()
     
     #reserve space at the bottom for figtext below the country names
     plt.subplots_adjust(bottom=0.28, top=0.90)
@@ -145,9 +141,7 @@ def display_results(results):
     plt.savefig("population_by_region.png")
     plt.show()
 
-        
     return results
-
 
 def main():
     #receive user input
@@ -179,6 +173,7 @@ def main():
         return
         
     display_results(results)
+    build_population_chart(results)
 
 if __name__ == "__main__":
     main()
